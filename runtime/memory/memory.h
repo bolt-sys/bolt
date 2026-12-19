@@ -4,7 +4,6 @@
  */
 #pragma once
 
-#include "runtime/status.h"
 #include "runtime/types.h"
 
 EXTERN_C_START

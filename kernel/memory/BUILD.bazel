@@ -12,3 +12,19 @@ kernel_cc_library(
         "//runtime/memory:pool_allocator",
     ],
 )
+
+kernel_cc_library(
+    name = "vmm",
+    srcs = ["vmm.c"],
+    hdrs = ["vmm.h"],
+    visibility = ["//kernel:__subpackages__"],
+    deps = [
+        "//boot/protocol",
+        "//kernel/arch/x86_64:paging",
+        "//runtime:status",
+        "//runtime:types",
+        "//runtime/memory",
+        "//runtime/memory:page_allocator",
+        "//runtime/memory:virtual_allocator",
+    ],
+)

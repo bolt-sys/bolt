@@ -3,7 +3,6 @@
 #include "kernel/arch/x86_64/idt.h"
 #include "kernel/boot/boot.h"
 #include "runtime/memory/buddy_allocator.h"
-#include "runtime/memory/memory.h"
 #include "runtime/types.h"
 
 BUDDY_ALLOCATOR g_BuddyAllocator;

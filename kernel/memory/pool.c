@@ -1,4 +1,5 @@
 #include "kernel/memory/pool.h"
+#include "runtime/memory/pool_allocator.h"
 
 STATIC POOL_ALLOCATOR g_KernelPool;
 

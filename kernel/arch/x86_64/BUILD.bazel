@@ -42,3 +42,16 @@ kernel_cc_library(
         "//runtime:types",
     ],
 )
+
+kernel_cc_library(
+    name = "paging",
+    srcs = ["paging.c"],
+    hdrs = ["paging.h"],
+    deps = [
+        "//runtime:status",
+        "//runtime:types",
+        "//runtime/memory",
+        "//runtime/memory:page_allocator",
+        "//runtime/memory:virtual_allocator",
+    ],
+)

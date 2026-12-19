@@ -1,4 +1,5 @@
 #include "runtime/memory/memory.h"
+#include "runtime/status.h"
 
 #include <catch2/catch_test_macros.hpp>
 

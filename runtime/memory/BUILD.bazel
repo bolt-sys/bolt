@@ -151,3 +151,30 @@ cc_test(
         "@catch2//:catch2_main",
     ],
 )
+
+cc_library(
+    name = "virtual_allocator",
+    srcs = ["virtual_allocator.c"],
+    hdrs = ["virtual_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        ":memory",
+        ":page_allocator",
+        ":slab_allocator",
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "virtual_allocator_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["virtual_allocator_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":buddy_allocator",
+        ":virtual_allocator",
+        "@catch2//:catch2_main",
+    ],
+)

@@ -2,6 +2,7 @@
 
 #include "kernel/main.h"
 #include "kernel/memory/pool.h"
+#include "kernel/memory/vmm.h"
 #include "runtime/status.h"
 
 CONST BOLT_BOOT_INFO* g_BootInfo;
@@ -21,6 +22,13 @@ CommonStartupRoutine (
     g_PageAllocator = PageAllocator;
 
     Status = PoolInit (PageAllocator);
+    if (FAILED (Status)) {
+        for ( ; ;) {
+            __asm__ VOLATILE ("cli; hlt");
+        }
+    }
+
+    Status = VmmInit (BootInfo, PageAllocator);
     if (FAILED (Status)) {
         for ( ; ;) {
             __asm__ VOLATILE ("cli; hlt");

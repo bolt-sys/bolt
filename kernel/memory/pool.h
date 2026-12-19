@@ -1,8 +1,6 @@
 #pragma once
 
 #include "runtime/memory/page_allocator.h"
-#include "runtime/memory/pool_allocator.h"
-#include "runtime/status.h"
 #include "runtime/types.h"
 
 EXTERN_C_START

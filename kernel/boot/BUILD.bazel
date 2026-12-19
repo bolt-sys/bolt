@@ -10,6 +10,7 @@ kernel_cc_library(
         "//boot/protocol",
         "//kernel:main",
         "//kernel/memory:pool",
+        "//kernel/memory:vmm",
         "//runtime:status",
         "//runtime:types",
         "//runtime/memory:page_allocator",

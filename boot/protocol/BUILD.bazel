@@ -1,0 +1,31 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+PROTOCOL_TARGET_COMPATIBLE_WITH = select({
+    "@platforms//os:linux": [],
+    "@platforms//os:macos": [],
+    "@platforms//os:none": [],
+    "@platforms//os:uefi": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+cc_library(
+    name = "protocol",
+    hdrs = ["protocol.h"],
+    target_compatible_with = PROTOCOL_TARGET_COMPATIBLE_WITH,
+    deps = ["//runtime:types"],
+)
+
+cc_test(
+    name = "protocol_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["protocol_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":protocol",
+        "@catch2//:catch2_main",
+    ],
+)

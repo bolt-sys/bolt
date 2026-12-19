@@ -32,7 +32,9 @@ RUN apt-get install -y \
     build-essential \
     bash-completion \
     gdb             \
+    lldb            \
     lcov            \
+    ovmf            \
     qemu-system
 
 #

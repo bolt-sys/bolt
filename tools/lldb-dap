@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TOOLCHAIN_LLDB_DAP="${REPO_ROOT}/bazel-bolt/external/toolchains_llvm++llvm+llvm_toolchain_llvm/bin/lldb-dap"
+
+if [[ -x "$TOOLCHAIN_LLDB_DAP" ]]; then
+    exec "$TOOLCHAIN_LLDB_DAP" "$@"
+fi
+
+if command -v lldb-dap >/dev/null 2>&1; then
+    exec lldb-dap "$@"
+fi
+
+if command -v xcrun >/dev/null 2>&1; then
+    XCRUN_LLDB_DAP="$(xcrun --find lldb-dap 2>/dev/null || true)"
+    if [[ -n "$XCRUN_LLDB_DAP" && -x "$XCRUN_LLDB_DAP" ]]; then
+        exec "$XCRUN_LLDB_DAP" "$@"
+    fi
+fi
+
+echo "ERROR: Could not locate lldb-dap. Run 'bazel build //image:disk' or install lldb-dap." >&2
+exit 1

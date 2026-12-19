@@ -108,13 +108,13 @@ Thank you for your contribution!
 
 ## Coding Style
 
-We're using a tool called [uncrustify](https://github.com/uncrustify/uncrustify) to format our code.
-you can simply run `bazel run //:format` to format all the code in the project. although it is recommended to use
-your IDE's integration with uncrustify to format the code as you write it.
+We're using the [Project Mu](https://microsoft.github.io/mu/) / TianoCore fork of
+[uncrustify](https://github.com/tianocore/uncrustify) to format our code.
+Bazel automatically fetches and builds it from source for macOS and Linux.
 
-or rather, we use a very specific fork of uncrustify by the [Project MU](https://microsoft.github.io/mu/) which has
-prebuilt binaries available for Windows, Linux and macOS. you can find the binaries
-[here](https://dev.azure.com/projectmu/Uncrustify/_artifacts/feed/mu_uncrustify).
+Run `bazel run //:format` to format all C/C++ files in the project, or
+`bazel run //:format -- --check` to check formatting without modifying files.
+VS Code is preconfigured to use the same formatter via `tools/uncrustify`.
 
 ## Navigation
 

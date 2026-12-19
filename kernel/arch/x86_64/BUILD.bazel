@@ -1,0 +1,44 @@
+load("//bazel/kernel:defs.bzl", "kernel_cc_library")
+
+package(default_visibility = ["//kernel:__subpackages__"])
+
+exports_files(["linker.ld"])
+
+kernel_cc_library(
+    name = "gdt",
+    srcs = ["gdt.c"],
+    hdrs = ["gdt.h"],
+    deps = ["//runtime:types"],
+)
+
+kernel_cc_library(
+    name = "interrupts",
+    srcs = ["interrupts.S"],
+    hdrs = ["interrupts.h"],
+    deps = ["//runtime:types"],
+)
+
+kernel_cc_library(
+    name = "isr",
+    srcs = [
+        "isr.S",
+        "isr.c",
+    ],
+    hdrs = ["isr.h"],
+    deps = ["//runtime:types"],
+)
+
+kernel_cc_library(
+    name = "idt",
+    srcs = [
+        "idt.S",
+        "idt.c",
+    ],
+    hdrs = ["idt.h"],
+    deps = [
+        ":gdt",
+        ":interrupts",
+        ":isr",
+        "//runtime:types",
+    ],
+)

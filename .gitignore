@@ -28,3 +28,6 @@ user.bazelrc
 
 # genhtml for lcov coverage
 genhtml/
+
+# Generated compilation database for clangd
+/compile_commands.json

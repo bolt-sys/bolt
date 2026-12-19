@@ -15,7 +15,7 @@
 				"wmaurer.change-case",
 				"llvm-vs-code-extensions.vscode-clangd",
 				"streetsidesoftware.code-spell-checker",
-				"vadimcn.vscode-lldb",
+				"llvm-vs-code-extensions.lldb-dap",
 				"ms-vscode.hexeditor",
 				"mutantdino.resourcemonitor",
 				"shardulm94.trailing-spaces",
@@ -28,8 +28,9 @@
 				"timonwong.shellcheck"
 			],
 			"settings": {
-				"uncrustify.configPath.linux": "uncrustify.cfg",
-				"uncrustify.executablePath.linux": "/workspaces/bolt/prebuilt/linux-x86/bin/uncrustify"
+				"uncrustify.configPath.linux": "${workspaceFolder}/uncrustify.cfg",
+				"uncrustify.executablePath.linux": "${workspaceFolder}/tools/uncrustify",
+				"lldb-dap.executable-path": "${workspaceFolder}/tools/lldb-dap"
 			}
 		}
 	},

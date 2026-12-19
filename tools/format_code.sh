@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 
-UNCRUSTIFY=prebuilt/linux-x86/bin/uncrustify
-UNCRUSTIFY_CONFIG=uncrustify.cfg
+set -euo pipefail
 
-if [ ! -f $UNCRUSTIFY ]; then
-    echo "uncrustify not found, this should be run from the root of the project"
-    exit 1
-fi
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+UNCRUSTIFY="${REPO_ROOT}/tools/uncrustify"
+UNCRUSTIFY_CONFIG="${REPO_ROOT}/uncrustify.cfg"
 
-find . -name "*.h" -o -name "*.cpp" -o -name "*.c" -o -name "*.hpp" | xargs $UNCRUSTIFY -c $UNCRUSTIFY_CONFIG --replace --no-backup
+cd "$REPO_ROOT"
+
+find . \( -path './.git' -o -path './bazel-*' \) -prune -o \
+    \( -name '*.h' -o -name '*.hpp' -o -name '*.c' -o -name '*.cc' -o -name '*.cpp' \) \
+    -print0 | xargs -0 "$UNCRUSTIFY" -c "$UNCRUSTIFY_CONFIG" --replace --no-backup

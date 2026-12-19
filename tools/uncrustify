@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+UNCRUSTIFY_BIN="${REPO_ROOT}/bazel-bin/tools/bin/uncrustify"
+
+if [ ! -x "$UNCRUSTIFY_BIN" ]; then
+    if ! command -v bazel >/dev/null 2>&1; then
+        export PATH="/opt/homebrew/bin:/usr/local/bin:${PATH}"
+    fi
+    # Keep stdin intact and stdout clean for IDE formatters that pipe code via stdin/stdout.
+    (cd "$REPO_ROOT" && bazel build //tools:uncrustify </dev/null >&2)
+fi
+
+exec "$UNCRUSTIFY_BIN" "$@"

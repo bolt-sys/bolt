@@ -42,28 +42,54 @@ The following sections provide detailed instructions for setting up the developm
 
 - [git](https://git-scm.com/downloads)
 - [QEMU](https://www.qemu.org/download/)
-- [Any Linux Distribution](https://www.linux.org/pages/download/)
-- [Bazel](https://bazel.build/)
-- [xorriso](https://www.gnu.org/software/xorriso/) - This is a temporary requirement and will soon cease to be required.
+- macOS (Apple Silicon or Intel) or Linux
+- [Bazel](https://bazel.build/) (via [Bazelisk](https://github.com/bazelbuild/bazelisk))
+
+The `x86_64` freestanding LLVM toolchain (used for both the kernel and the standalone UEFI bootloader) and `uncrustify` are fetched and built automatically by Bazel. The GPT/FAT32 disk image is built with a pure-Python builder.
 
 ### How to Build
 
 Building the project has been simplified with the introduction of Bazel. You can build the project by running the following command:
 
 ```sh
-# For a CD image
-bazel build //image:cd
+# For a bootable GPT/FAT32 UEFI disk image
+bazel build //image:disk
 
-# The CD image will be located at bazel-bin/image/cd.iso
+# The disk image will be located at bazel-bin/image/disk.img
 ```
 
 ### How to run / test
 
-Running the project is done through QEMU, a virtual machine. To run the project, use the following command:
+The quickest way to build and boot BoltOS in QEMU with OVMF (UEFI firmware) is:
 
 ```sh
-qemu-system-x86_64 -cdrom bazel-bin/image/cd.iso -no-reboot -no-shutdown -s -S -serial stdio -d int -m 2G -vga std
+bazel run //:boot
 ```
+
+Common options can be passed after `--`:
+
+```sh
+# Wait for a GDB/LLDB debugger on localhost:1234
+bazel run //:boot -- --debug
+
+# Boot without a graphical window (serial console only)
+bazel run //:boot -- --headless
+```
+
+Extra arguments are forwarded to QEMU (for example `bazel run //:boot -- -- -d int`).
+If OVMF is installed in a non-standard location, set `OVMF_CODE` or pass `--ovmf <path>`.
+
+You can also invoke QEMU manually:
+
+```sh
+# macOS (Homebrew QEMU)
+qemu-system-x86_64 \
+    -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-x86_64-code.fd \
+    -drive file=bazel-bin/image/disk.img,format=raw,if=ide,snapshot=on \
+    -no-reboot -no-shutdown -s -S -serial stdio -d int -m 2G -vga std
+```
+
+On Linux, replace `edk2-x86_64-code.fd` with your system's OVMF firmware path (for example `/usr/share/OVMF/OVMF_CODE.fd`).
 
 Testing is done on the host machine and can be performed by running the following command:
 

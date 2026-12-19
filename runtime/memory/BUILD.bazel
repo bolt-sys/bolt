@@ -1,0 +1,98 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+RUNTIME_TARGET_COMPATIBLE_WITH = select({
+    "@platforms//os:linux": [],
+    "@platforms//os:macos": [],
+    "@platforms//os:none": [],
+    "@platforms//os:uefi": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+cc_library(
+    name = "page_allocator",
+    hdrs = ["page_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_library(
+    name = "memory",
+    srcs = ["memory.c"],
+    hdrs = ["memory.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "memory_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["memory_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":memory",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
+    name = "bump_allocator",
+    srcs = ["bump_allocator.c"],
+    hdrs = ["bump_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        ":page_allocator",
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "bump_allocator_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["bump_allocator_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":bump_allocator",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
+    name = "slab_allocator",
+    srcs = [
+        "slab_allocator.c",
+        "slab_internal.c",
+        "slab_internal.h",
+    ],
+    hdrs = ["slab_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        ":memory",
+        ":page_allocator",
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "slab_allocator_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["slab_allocator_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":slab_allocator",
+        "@catch2//:catch2_main",
+    ],
+)

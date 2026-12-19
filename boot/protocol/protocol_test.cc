@@ -1,0 +1,42 @@
+#include "boot/protocol/protocol.h"
+
+#include <catch2/catch_test_macros.hpp>
+
+TEST_CASE ("BoltOS boot protocol constants", "[BootProtocolTests]") {
+    REQUIRE (BOLT_BOOT_MAGIC == 0x544C4F42544F4F42ULL);
+    REQUIRE (BOLT_BOOT_VERSION == 1U);
+    REQUIRE (BOLT_HHDM_OFFSET == 0xFFFF800000000000ULL);
+    REQUIRE (BOLT_BOOT_FLAG_FRAMEBUFFER == 1ULL);
+    REQUIRE (BOLT_BOOT_FLAG_ACPI_RSDP == 2ULL);
+    REQUIRE (BOLT_BOOT_FLAG_EFI_SYSTEM_TABLE == 4ULL);
+}
+
+TEST_CASE ("BoltOS memory types match protocol values", "[BootProtocolTests]") {
+    REQUIRE (BOLT_MEMORY_RESERVED == 0);
+    REQUIRE (BOLT_MEMORY_USABLE == 1);
+    REQUIRE (BOLT_MEMORY_BOOTLOADER_RECLAIMABLE == 2);
+    REQUIRE (BOLT_MEMORY_ACPI_RECLAIMABLE == 3);
+    REQUIRE (BOLT_MEMORY_ACPI_NVS == 4);
+    REQUIRE (BOLT_MEMORY_BAD_MEMORY == 5);
+    REQUIRE (BOLT_MEMORY_KERNEL_AND_MODULES == 6);
+    REQUIRE (BOLT_MEMORY_FRAMEBUFFER == 7);
+    REQUIRE (BOLT_MEMORY_EFI_RUNTIME_SERVICES == 8);
+}
+
+TEST_CASE ("BOLT_BOOT_INFO layout", "[BootProtocolTests]") {
+    REQUIRE (sizeof (BOLT_MEMORY_MAP_ENTRY) == 24);
+    REQUIRE (sizeof (BOLT_MEMORY_MAP) == 16);
+    REQUIRE (sizeof (BOLT_FRAMEBUFFER) == 48);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, Magic) == 0);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, Version) == 8);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, Flags) == 12);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, HhdmOffset) == 16);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, KernelPhysicalBase) == 24);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, KernelVirtualBase) == 32);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, KernelSize) == 40);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, MemoryMap) == 48);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, Framebuffer) == 64);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, AcpiRsdpPhysical) == 112);
+    REQUIRE (OFFSET_OF (BOLT_BOOT_INFO, EfiSystemTablePhysical) == 120);
+    REQUIRE (sizeof (BOLT_BOOT_INFO) == 128);
+}

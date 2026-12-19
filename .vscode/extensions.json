@@ -5,7 +5,7 @@
     "wmaurer.change-case",
     "llvm-vs-code-extensions.vscode-clangd",
     "streetsidesoftware.code-spell-checker",
-    "vadimcn.vscode-lldb",
+    "llvm-vs-code-extensions.lldb-dap",
     "ms-vscode.hexeditor",
     "mutantdino.resourcemonitor",
     "shardulm94.trailing-spaces",

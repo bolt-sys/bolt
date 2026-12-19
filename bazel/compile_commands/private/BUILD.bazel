@@ -1,0 +1,18 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+exports_files(["extract.py"])
+
+py_library(
+    name = "extract_lib",
+    srcs = ["extract.py"],
+    imports = ["."],
+    visibility = ["//bazel/compile_commands:__subpackages__"],
+)
+
+py_test(
+    name = "extract_test",
+    size = "small",
+    srcs = ["extract_test.py"],
+    legacy_create_init = 0,
+    deps = [":extract_lib"],
+)

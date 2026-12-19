@@ -1,12 +1,18 @@
-load("@hedron_compile_commands//:refresh_compile_commands.bzl", "refresh_compile_commands")
+load("//bazel/compile_commands:defs.bzl", "compile_commands")
 
-refresh_compile_commands(
+compile_commands(
     name = "compile_commands",
     targets = {
-        "//kernel:kernel": "",
-        "//lib/runtime:runtime": "",
-        "//lib/runtime:common_test": "--platforms=@local_config_platform//:host --test_sharding_strategy=explicit --test_output=errors --sandbox_default_allow_network=false",
-        "//lib/runtime:allocator_test": "--platforms=@local_config_platform//:host --test_sharding_strategy=explicit --test_output=errors --sandbox_default_allow_network=false",
-        "//lib/compat_c:compat_c": "",
+        "//kernel/...": ["--platforms=//bazel/platforms:x86_64"],
+        "//compat/...": ["--platforms=//bazel/platforms:x86_64"],
+        "//boot/uefi/...": ["--platforms=//bazel/platforms:x86_64_uefi"],
+        "//boot/protocol/...": ["--platforms=@platforms//host"],
+        "//runtime/...": ["--platforms=@platforms//host"],
     },
+)
+
+alias(
+    name = "boot",
+    actual = "//tools:boot",
+    tags = ["no_asan"],
 )

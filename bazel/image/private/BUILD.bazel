@@ -1,0 +1,24 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+exports_files(["fat32_image.bzl"])
+
+py_library(
+    name = "mkdisk_lib",
+    srcs = ["mkdisk.py"],
+    imports = ["."],
+)
+
+py_binary(
+    name = "mkdisk",
+    srcs = ["mkdisk.py"],
+    legacy_create_init = 0,
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "mkdisk_test",
+    size = "small",
+    srcs = ["mkdisk_test.py"],
+    legacy_create_init = 0,
+    deps = [":mkdisk_lib"],
+)

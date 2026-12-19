@@ -2,11 +2,8 @@
 build --cxxopt=-std=c++17
 build --conlyopt=-std=gnu11
 
-# Weird linker behavior, must manually specify :/
-build --linkopt=-fuse-ld=gold
-
 # Tests are usually written for the host platform, just simpler to deal with.
-test --platforms=@local_config_platform//:host
+test --platforms=@platforms//host
 test --test_sharding_strategy=explicit
 test --test_verbose_timeout_warnings
 test --test_output=errors

@@ -1,0 +1,12 @@
+load("//bazel/kernel:defs.bzl", "kernel_cc_library")
+
+package(default_visibility = ["//kernel:__subpackages__"])
+
+kernel_cc_library(
+    name = "logging",
+    hdrs = ["logging.h"],
+    deps = [
+        "//runtime:guid",
+        "//runtime:types",
+    ],
+)

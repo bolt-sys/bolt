@@ -1,0 +1,68 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+RUNTIME_TARGET_COMPATIBLE_WITH = select({
+    "@platforms//os:linux": [],
+    "@platforms//os:macos": [],
+    "@platforms//os:none": [],
+    "@platforms//os:uefi": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+cc_library(
+    name = "types",
+    hdrs = ["types.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+)
+
+cc_test(
+    name = "types_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["types_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":types",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
+    name = "status",
+    hdrs = ["status.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [":types"],
+)
+
+cc_test(
+    name = "status_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["status_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":status",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
+    name = "guid",
+    hdrs = ["guid.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [":types"],
+)
+
+cc_test(
+    name = "guid_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["guid_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":guid",
+        "@catch2//:catch2_main",
+    ],
+)

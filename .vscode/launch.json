@@ -6,19 +6,17 @@
     "configurations": [
         {
             "name": "Launch QEMU (X64) (LLDB)",
-            "type": "lldb",
+            "type": "lldb-dap",
             "preLaunchTask": "launch_qemu-x64",
             "request": "attach",
             "program": "${workspaceFolder}/bazel-bin/kernel/kernel",
-            "targetCreateCommands": [
-                "target create \"bazel-bin/kernel/kernel\""
-            ],
-            "processCreateCommands": [
+            "attachCommands": [
                 "gdb-remote localhost:1234"
             ],
-            "sourceMap": {
-                "/proc/self/cwd": "${workspaceFolder}"
-            }
+            "sourceMap": [
+                ["/proc/self/cwd", "${workspaceFolder}"],
+                [".", "${workspaceFolder}"]
+            ]
         },
         {
             "name": "Launch QEMU (X64) (GDB)",
@@ -43,10 +41,10 @@
             ]
         },
         {
-            "name": "Debug //lib/runtime:allocator_test",
+            "name": "Debug //runtime/memory:slab_allocator_test",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/bazel-bin/lib/runtime/allocator_test",
+            "program": "${workspaceFolder}/bazel-bin/runtime/memory/slab_allocator_test",
             "cwd": "${workspaceFolder}",
             "MIMode": "gdb",
             "setupCommands": [
@@ -63,10 +61,50 @@
             ]
         },
         {
-            "name": "Debug //lib/runtime:common_test",
+            "name": "Debug //runtime/memory:bump_allocator_test",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/bazel-bin/lib/runtime/common_test",
+            "program": "${workspaceFolder}/bazel-bin/runtime/memory/bump_allocator_test",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug //runtime/memory:memory_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/bazel-bin/runtime/memory/memory_test",
+            "cwd": "${workspaceFolder}",
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug //runtime:types_test",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/bazel-bin/runtime/types_test",
             "cwd": "${workspaceFolder}",
             "MIMode": "gdb",
             "setupCommands": [

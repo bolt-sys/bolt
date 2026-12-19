@@ -1,22 +1,13 @@
-load("//bazel/image:rules.bzl", "iso_image")
+load("//bazel/image:defs.bzl", "fat32_image")
 
-iso_image(
-    name = "cd",
-    srcs = [
-        "//kernel",
-
-        # Configuration
-        "cd/limine.conf",
-
-        # UEFI
-        "@limine//:BOOTAA64.EFI",
-        "@limine//:BOOTIA32.EFI",
-        "@limine//:BOOTRISCV64.EFI",
-        "@limine//:BOOTX64.EFI",
-        "@limine//:limine-uefi-cd.bin",
-
-        # BIOS
-        "@limine//:limine-bios-cd.bin",
-        "@limine//:limine-bios.sys",
+fat32_image(
+    name = "disk",
+    files = {
+        "//boot/uefi:BOOTX64.EFI": "/EFI/BOOT/BOOTX64.EFI",
+        "//kernel": "/boot/kernel",
+    },
+    tags = [
+        "no_asan",
     ],
+    visibility = ["//visibility:public"],
 )

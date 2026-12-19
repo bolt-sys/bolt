@@ -1,0 +1,30 @@
+load("//bazel/kernel:defs.bzl", "kernel_cc_library")
+
+package(default_visibility = ["//kernel:__subpackages__"])
+
+kernel_cc_library(
+    name = "boot",
+    srcs = ["boot.c"],
+    hdrs = ["boot.h"],
+    deps = [
+        "//boot/protocol",
+        "//kernel:main",
+        "//runtime:types",
+        "//runtime/memory:page_allocator",
+    ],
+)
+
+kernel_cc_library(
+    name = "entry",
+    srcs = ["entry.c"],
+    alwayslink = True,
+    deps = [
+        ":boot",
+        "//boot/protocol",
+        "//kernel/arch/x86_64:gdt",
+        "//kernel/arch/x86_64:idt",
+        "//runtime:types",
+        "//runtime/memory:bump_allocator",
+        "//runtime/memory:memory",
+    ],
+)

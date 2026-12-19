@@ -1,0 +1,41 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "uncrustify",
+    srcs = ["@uncrustify//:uncrustify"],
+    outs = ["bin/uncrustify"],
+    cmd = "cp $(location @uncrustify//:uncrustify) $@",
+    executable = True,
+)
+
+py_binary(
+    name = "format",
+    srcs = ["format.py"],
+    args = [
+        "--uncrustify",
+        "$(rootpath :uncrustify)",
+        "--config",
+        "$(rootpath //:uncrustify.cfg)",
+    ],
+    data = [
+        ":uncrustify",
+        "//:uncrustify.cfg",
+    ],
+)
+
+py_binary(
+    name = "boot",
+    srcs = ["boot.py"],
+    args = [
+        "--disk",
+        "$(rootpath //image:disk)",
+    ],
+    data = [
+        "//image:disk",
+    ],
+    tags = [
+        "no_asan",
+    ],
+)

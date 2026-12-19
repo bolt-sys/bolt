@@ -1,0 +1,68 @@
+load("//bazel/uefi:defs.bzl", "uefi_cc_binary", "uefi_cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+uefi_cc_library(
+    name = "efi_hdrs",
+    hdrs = ["efi.h"],
+    deps = [
+        "//runtime:guid",
+        "//runtime:types",
+    ],
+)
+
+uefi_cc_library(
+    name = "console",
+    srcs = ["console.c"],
+    hdrs = ["console.h"],
+    deps = [
+        ":efi_hdrs",
+        "//runtime:types",
+    ],
+)
+
+uefi_cc_library(
+    name = "mem",
+    srcs = ["mem.c"],
+    deps = ["//runtime:types"],
+)
+
+uefi_cc_library(
+    name = "elf",
+    srcs = ["elf.c"],
+    hdrs = ["elf.h"],
+    deps = [
+        ":console",
+        ":efi_hdrs",
+        "//runtime:types",
+        "//runtime/memory",
+    ],
+)
+
+uefi_cc_library(
+    name = "paging",
+    srcs = ["paging.c"],
+    hdrs = ["paging.h"],
+    deps = [
+        ":efi_hdrs",
+        ":elf",
+        "//runtime:types",
+        "//runtime/memory",
+    ],
+)
+
+uefi_cc_binary(
+    name = "BOOTX64.EFI",
+    srcs = ["main.c"],
+    entry_point = "EfiMain",
+    deps = [
+        ":console",
+        ":efi_hdrs",
+        ":elf",
+        ":mem",
+        ":paging",
+        "//boot/protocol",
+        "//runtime:types",
+        "//runtime/memory",
+    ],
+)

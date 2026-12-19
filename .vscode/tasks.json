@@ -2,14 +2,14 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build_dbg_cdimage",
+            "label": "build_dbg_diskimage",
             "type": "process",
             "command": "bazel",
             "args": [
                 "build",
                 "-c",
                 "dbg",
-                "//image:cd"
+                "//image:disk"
             ],
             "problemMatcher": [
                 "$gcc",
@@ -35,7 +35,7 @@
             "type": "shell",
             "command": "${workspaceFolder}/.vscode/tasks/qemu_wrapper.sh",
             "dependsOn": [
-                "build_dbg_cdimage"
+                "build_dbg_diskimage"
             ],
             "presentation": {
                 "echo": false,

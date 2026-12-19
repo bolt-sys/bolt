@@ -1,6 +1,7 @@
 #include "kernel/arch/x86_64/paging.h"
 
 #include "runtime/memory/memory.h"
+#include "runtime/memory/virtual_allocator.h"
 
 #define IA32_EFER_MSR 0xC0000080U
 #define EFER_NXE      BIT(11)

@@ -30,6 +30,5 @@ def compile_commands(name, targets, output = "compile_commands.json", **kwargs):
             "--output",
             output,
         ],
-        legacy_create_init = 0,
         **kwargs
     )

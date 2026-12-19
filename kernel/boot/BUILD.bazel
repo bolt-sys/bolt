@@ -9,6 +9,8 @@ kernel_cc_library(
     deps = [
         "//boot/protocol",
         "//kernel:main",
+        "//kernel/memory:pool",
+        "//runtime:status",
         "//runtime:types",
         "//runtime/memory:page_allocator",
     ],
@@ -24,7 +26,7 @@ kernel_cc_library(
         "//kernel/arch/x86_64:gdt",
         "//kernel/arch/x86_64:idt",
         "//runtime:types",
-        "//runtime/memory:bump_allocator",
+        "//runtime/memory:buddy_allocator",
         "//runtime/memory:memory",
     ],
 )

@@ -154,7 +154,8 @@ TEST_CASE ("RtlCopyMemory", "[Memory]") {
         REQUIRE (buffer[0] == 4);
         REQUIRE (buffer[3] == 7);
 
-        UINT8  buffer2[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+        UINT8 buffer2[8] = { 0, 1, 2, 3, 4, 5, 6, 7 };
+
         status = RtlCopyMemory (buffer2 + 4, 4, buffer2, 4);
 
         REQUIRE (status == STATUS_SUCCESS);

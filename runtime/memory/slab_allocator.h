@@ -13,7 +13,7 @@ typedef struct _SLAB_CACHE SLAB_CACHE;
 
 typedef
 STATUS
-(SYSAPI_ABI * SLAB_CTOR)(
+(SYSAPI_ABI* SLAB_CTOR)(
     IN          VOID*       Object,
     IN          SLAB_CACHE* Cache,
     IN OPTIONAL UINTN       Flags
@@ -21,7 +21,7 @@ STATUS
 
 typedef
 STATUS
-(SYSAPI_ABI * SLAB_DTOR)(
+(SYSAPI_ABI* SLAB_DTOR)(
     IN          VOID*       Object,
     IN          SLAB_CACHE* Cache,
     IN OPTIONAL UINTN       Flags

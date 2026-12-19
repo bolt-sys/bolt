@@ -11,13 +11,13 @@
 #include "runtime/types.h"
 
 #define KERNEL_PATH_UCS2    L"\\boot\\kernel"
-#define KERNEL_STACK_PAGES  16U // 64 KiB
+#define KERNEL_STACK_PAGES  16U                                  // 64 KiB
 #define MAX_EXTRA_MMAP_DESC 32U
 #define HHDM_MIN_SIZE       (4ULL * 1024ULL * 1024ULL * 1024ULL) // 4 GiB
 
-#define IA32_EFER_MSR 0xC0000080U
-#define EFER_NXE      (1ULL << 11)
-#define CR0_WP        (1ULL << 16)
+#define IA32_EFER_MSR       0xC0000080U
+#define EFER_NXE            (1ULL << 11)
+#define CR0_WP              (1ULL << 16)
 
 typedef struct _TEMP_GDTR {
     UINT16 Limit;
@@ -51,10 +51,10 @@ ReadKernelFile (
     EFI_STATUS                       Status;
 
     Status = BootServices->HandleProtocol (
-        ImageHandle,
-        (EFI_GUID*)&EFI_LOADED_IMAGE_PROTOCOL_GUID,
-        (VOID**)&LoadedImage
-        );
+                             ImageHandle,
+                             (EFI_GUID*)&EFI_LOADED_IMAGE_PROTOCOL_GUID,
+                             (VOID**)&LoadedImage
+                             );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("BOOT: HandleProtocol(LoadedImage) failed\n");
         return Status;
@@ -64,10 +64,10 @@ ReadKernelFile (
     *ImageSizeOut = LoadedImage->ImageSize;
 
     Status = BootServices->HandleProtocol (
-        LoadedImage->DeviceHandle,
-        (EFI_GUID*)&EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID,
-        (VOID**)&FileSystem
-        );
+                             LoadedImage->DeviceHandle,
+                             (EFI_GUID*)&EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID,
+                             (VOID**)&FileSystem
+                             );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("BOOT: HandleProtocol(SimpleFileSystem) failed\n");
         return Status;
@@ -128,6 +128,7 @@ ReadKernelFile (
     }
 
     UINTN ReadSize = FileSize;
+
     Status = File->Read (File, &ReadSize, Buffer);
     File->Close (File);
     Root->Close (Root);
@@ -157,10 +158,10 @@ QueryFramebuffer (
     RtlZeroMemory (FbOut, sizeof (*FbOut));
 
     Status = BootServices->LocateProtocol (
-        (EFI_GUID*)&EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID,
-        NULL,
-        (VOID**)&Gop
-        );
+                             (EFI_GUID*)&EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID,
+                             NULL,
+                             (VOID**)&Gop
+                             );
     if (EFI_ERROR (Status) || (Gop == NULL) || (Gop->Mode == NULL) || (Gop->Mode->Info == NULL)) {
         return FALSE;
     }
@@ -381,10 +382,11 @@ OutByte (
     )
 {
     __asm__ VOLATILE (
-        "outb %0, %1"
-        :
-        : "a" (Value), "Nd" (Port)
-        );
+              "outb %0, %1"
+              :
+              : "a" (Value),
+              "Nd" (Port)
+              );
 }
 
 STATIC
@@ -398,10 +400,11 @@ ReadMsr (
     UINT32 High = 0;
 
     __asm__ VOLATILE (
-        "rdmsr"
-        : "=a" (Low), "=d" (High)
-        : "c" (Msr)
-        );
+              "rdmsr"
+              : "=a" (Low),
+              "=d" (High)
+              : "c" (Msr)
+              );
     return ((UINT64)High << 32) | (UINT64)Low;
 }
 
@@ -414,21 +417,23 @@ WriteMsr (
     )
 {
     __asm__ VOLATILE (
-        "wrmsr"
-        :
-        : "c" (Msr), "a" ((UINT32)Value), "d" ((UINT32)(Value >> 32))
-        );
+              "wrmsr"
+              :
+              : "c" (Msr),
+              "a" ((UINT32)Value),
+              "d" ((UINT32)(Value >> 32))
+              );
 }
 
 STATIC
 NORETURN
 VOID
 JumpToKernel (
-    IN UINT64 Pml4Phys,
-    IN UINT64 GdtrVirt,
-    IN UINT64 StackTopVirt,
-    IN UINT64 BootInfoVirt,
-    IN UINT64 KernelEntryVirt,
+    IN UINT64  Pml4Phys,
+    IN UINT64  GdtrVirt,
+    IN UINT64  StackTopVirt,
+    IN UINT64  BootInfoVirt,
+    IN UINT64  KernelEntryVirt,
     IN BOOLEAN EnableNx
     )
 {
@@ -444,30 +449,31 @@ JumpToKernel (
     __asm__ VOLATILE ("mov %0, %%cr0" : : "r" (Cr0) : "memory");
 
     __asm__ VOLATILE (
-        "mov %[pml4], %%cr3\n"
-        "mov %[stack], %%rsp\n"
-        "lgdt (%[gdtr])\n"
-        "mov $0x20, %%ax\n"
-        "mov %%ax, %%ds\n"
-        "mov %%ax, %%es\n"
-        "mov %%ax, %%fs\n"
-        "mov %%ax, %%gs\n"
-        "mov %%ax, %%ss\n"
-        "pushq $0x10\n"
-        "leaq 1f(%%rip), %%rax\n"
-        "pushq %%rax\n"
-        "lretq\n"
-        "1:\n"
-        "pushq $0\n"
-        "jmp *%[entry]\n"
-        :
-        : [pml4] "r" (Pml4Phys),
-          [gdtr] "r" (GdtrVirt),
-          [stack] "r" (StackTopVirt),
-          [bootinfo] "D" (BootInfoVirt),
-          [entry] "r" (KernelEntryVirt)
-        : "rax", "memory"
-        );
+              "mov %[pml4], %%cr3\n"
+              "mov %[stack], %%rsp\n"
+              "lgdt (%[gdtr])\n"
+              "mov $0x20, %%ax\n"
+              "mov %%ax, %%ds\n"
+              "mov %%ax, %%es\n"
+              "mov %%ax, %%fs\n"
+              "mov %%ax, %%gs\n"
+              "mov %%ax, %%ss\n"
+              "pushq $0x10\n"
+              "leaq 1f(%%rip), %%rax\n"
+              "pushq %%rax\n"
+              "lretq\n"
+              "1:\n"
+              "pushq $0\n"
+              "jmp *%[entry]\n"
+              :
+              :[pml4] "r" (Pml4Phys),
+              [gdtr] "r" (GdtrVirt),
+              [stack] "r" (StackTopVirt),
+              [bootinfo] "D" (BootInfoVirt),
+              [entry] "r" (KernelEntryVirt)
+              : "rax",
+              "memory"
+              );
 
     __builtin_unreachable ();
 }
@@ -504,13 +510,13 @@ EfiMain (
     ConsolePrint ("\nBoltOS UEFI Bootloader v1\n");
 
     Status = ReadKernelFile (
-        ImageHandle,
-        BootServices,
-        &KernelFile,
-        &KernelFileSz,
-        &ImageBase,
-        &ImageSize
-        );
+               ImageHandle,
+               BootServices,
+               &KernelFile,
+               &KernelFileSz,
+               &ImageBase,
+               &ImageSize
+               );
     if (EFI_ERROR (Status)) {
         goto Halt;
     }
@@ -561,19 +567,21 @@ EfiMain (
     }
 
     UINTN DrySize = DryBufPages * EFI_PAGE_SIZE;
+
     Status = BootServices->GetMemoryMap (
-        &DrySize,
-        (EFI_MEMORY_DESCRIPTOR*)RawMapPhys,
-        &MapKey,
-        &DescSize,
-        &DescVersion
-        );
+                             &DrySize,
+                             (EFI_MEMORY_DESCRIPTOR*)RawMapPhys,
+                             &MapKey,
+                             &DescSize,
+                             &DescVersion
+                             );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("BOOT: dry-run GetMemoryMap failed\n");
         goto Halt;
     }
 
     UINT64 MaxPhys = HHDM_MIN_SIZE;
+
     for (UINTN Off = 0; Off + DescSize <= DrySize; Off += DescSize) {
         CONST EFI_MEMORY_DESCRIPTOR* Desc = (CONST EFI_MEMORY_DESCRIPTOR*)(RawMapPhys + Off);
         UINT64                       End  = Desc->PhysicalStart + (Desc->NumberOfPages * EFI_PAGE_SIZE);
@@ -621,12 +629,12 @@ EfiMain (
 
     // HHDM for [0, MaxPhys).
     Status = PagingMapRange2M (
-        &Paging,
-        BOLT_HHDM_OFFSET,
-        0,
-        MaxPhys,
-        PAGE_RW | PAGE_NX
-        );
+               &Paging,
+               BOLT_HHDM_OFFSET,
+               0,
+               MaxPhys,
+               PAGE_RW | PAGE_NX
+               );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("BOOT: PagingMapRange2M(HHDM) failed\n");
         goto Halt;
@@ -638,12 +646,12 @@ EfiMain (
         UINT64 FbEnd   = ALIGN_UP (Framebuffer.PhysicalBase + Framebuffer.Size, PAGE_SIZE_2M);
 
         Status = PagingMapRange2M (
-            &Paging,
-            BOLT_HHDM_OFFSET + FbStart,
-            FbStart,
-            FbEnd - FbStart,
-            PAGE_RW | PAGE_NX
-            );
+                   &Paging,
+                   BOLT_HHDM_OFFSET + FbStart,
+                   FbStart,
+                   FbEnd - FbStart,
+                   PAGE_RW | PAGE_NX
+                   );
         if (EFI_ERROR (Status)) {
             ConsolePrint ("BOOT: PagingMapRange2M(FB) failed\n");
             goto Halt;
@@ -659,12 +667,12 @@ EfiMain (
 
     // Identity-map the bootloader image so the CR3 switch trampoline stays executable.
     Status = PagingMapRange4K (
-        &Paging,
-        ImageBase,
-        ImageBase,
-        ImageSize,
-        PAGE_RW
-        );
+               &Paging,
+               ImageBase,
+               ImageBase,
+               ImageSize,
+               PAGE_RW
+               );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("BOOT: PagingMapRange4K(bootloader) failed\n");
         goto Halt;
@@ -672,6 +680,7 @@ EfiMain (
 
     // Prepare temporary 64-bit GDT matching BoltOS selectors (0x10 CS, 0x20 DS).
     TEMP_GDT_PAGE* GdtPage = (TEMP_GDT_PAGE*)GdtPhys;
+
     GdtPage->Entries[0] = 0x0000000000000000ULL; // 0x00: Null
     GdtPage->Entries[1] = 0x0000000000000000ULL; // 0x08: Unused
     GdtPage->Entries[2] = 0x00AF9A000000FFFFULL; // 0x10: 64-bit Kernel Code
@@ -691,12 +700,12 @@ EfiMain (
     for (UINTN Attempt = 0; Attempt < 16; Attempt++) {
         FinalMapSize = RawMapCapacity;
         Status       = BootServices->GetMemoryMap (
-            &FinalMapSize,
-            (EFI_MEMORY_DESCRIPTOR*)RawMapPhys,
-            &MapKey,
-            &DescSize,
-            &DescVersion
-            );
+                                       &FinalMapSize,
+                                       (EFI_MEMORY_DESCRIPTOR*)RawMapPhys,
+                                       &MapKey,
+                                       &DescSize,
+                                       &DescVersion
+                                       );
         if (EFI_ERROR (Status)) {
             goto Halt;
         }
@@ -722,15 +731,16 @@ EfiMain (
     UINT64                 NormCount   = 0;
 
     NormalizeMemoryMap (
-        (CONST UINT8*)RawMapPhys,
-        FinalMapSize,
-        DescSize,
-        NormEntries,
-        MaxNormEntries,
-        &NormCount
-        );
+      (CONST UINT8*)RawMapPhys,
+      FinalMapSize,
+      DescSize,
+      NormEntries,
+      MaxNormEntries,
+      &NormCount
+      );
 
     BOLT_BOOT_INFO* BootInfo = (BOLT_BOOT_INFO*)BootInfoPhys;
+
     BootInfo->Magic                  = BOLT_BOOT_MAGIC;
     BootInfo->Version                = BOLT_BOOT_VERSION;
     BootInfo->Flags                  = BOLT_BOOT_FLAG_EFI_SYSTEM_TABLE;
@@ -757,17 +767,17 @@ EfiMain (
     UINT64 BootInfoVirt = BOLT_HHDM_OFFSET + BootInfoPhys;
 
     JumpToKernel (
-        (UINT64)Paging.Pml4,
-        GdtrVirt,
-        StackTopVirt,
-        BootInfoVirt,
-        Kernel.EntryPoint,
-        Paging.NxSupported
-        );
+      (UINT64)Paging.Pml4,
+      GdtrVirt,
+      StackTopVirt,
+      BootInfoVirt,
+      Kernel.EntryPoint,
+      Paging.NxSupported
+      );
 
 Halt:
     __asm__ VOLATILE ("cli");
-    for (;;) {
+    for ( ; ;) {
         __asm__ VOLATILE ("hlt");
     }
 }

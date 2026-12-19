@@ -1,5 +1,7 @@
 load("//bazel/compile_commands:defs.bzl", "compile_commands")
 
+exports_files(["uncrustify.cfg"])
+
 compile_commands(
     name = "compile_commands",
     targets = {
@@ -14,5 +16,11 @@ compile_commands(
 alias(
     name = "boot",
     actual = "//tools:boot",
+    tags = ["no_asan"],
+)
+
+alias(
+    name = "format",
+    actual = "//tools:format",
     tags = ["no_asan"],
 )

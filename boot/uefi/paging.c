@@ -14,22 +14,25 @@ DetectNxSupport (
     UINT32 Edx        = 0;
 
     __asm__ VOLATILE (
-        "cpuid"
-        : "=a" (MaxExtLeaf)
-        : "a" (0x80000000U)
-        : "rbx", "rcx", "rdx"
-        );
+              "cpuid"
+              : "=a" (MaxExtLeaf)
+              : "a" (0x80000000U)
+              : "rbx",
+              "rcx",
+              "rdx"
+              );
 
     if (MaxExtLeaf < 0x80000001U) {
         return FALSE;
     }
 
     __asm__ VOLATILE (
-        "cpuid"
-        : "=d" (Edx)
-        : "a" (0x80000001U)
-        : "rbx", "rcx"
-        );
+              "cpuid"
+              : "=d" (Edx)
+              : "a" (0x80000001U)
+              : "rbx",
+              "rcx"
+              );
 
     return ((Edx & (1U << 20)) != 0) ? TRUE : FALSE;
 }
@@ -110,9 +113,9 @@ PagingMapRange2M (
     IN UINT64              Flags
     )
 {
-    UINT64     Start  = ALIGN_DOWN (VirtStart, PAGE_SIZE_2M);
-    UINT64     Phys   = ALIGN_DOWN (PhysStart, PAGE_SIZE_2M);
-    UINT64     End    = ALIGN_UP (VirtStart + Size, PAGE_SIZE_2M);
+    UINT64     Start = ALIGN_DOWN (VirtStart, PAGE_SIZE_2M);
+    UINT64     Phys  = ALIGN_DOWN (PhysStart, PAGE_SIZE_2M);
+    UINT64     End   = ALIGN_UP (VirtStart + Size, PAGE_SIZE_2M);
     EFI_STATUS Status;
 
     if (!Builder->NxSupported) {
@@ -151,9 +154,9 @@ PagingMapRange4K (
     IN UINT64              Flags
     )
 {
-    UINT64     Start  = ALIGN_DOWN (VirtStart, EFI_PAGE_SIZE);
-    UINT64     Phys   = ALIGN_DOWN (PhysStart, EFI_PAGE_SIZE);
-    UINT64     End    = ALIGN_UP (VirtStart + Size, EFI_PAGE_SIZE);
+    UINT64     Start = ALIGN_DOWN (VirtStart, EFI_PAGE_SIZE);
+    UINT64     Phys  = ALIGN_DOWN (PhysStart, EFI_PAGE_SIZE);
+    UINT64     End   = ALIGN_UP (VirtStart + Size, EFI_PAGE_SIZE);
     EFI_STATUS Status;
 
     if (!Builder->NxSupported) {
@@ -199,12 +202,12 @@ PagingMapKernel (
     EFI_STATUS Status;
 
     for (UINT32 i = 0; i < Kernel->SegmentCount; i++) {
-        CONST LOADED_SEGMENT* Seg      = &Kernel->Segments[i];
-        UINT64                SegStart = ALIGN_DOWN (Seg->VirtualAddress, EFI_PAGE_SIZE);
-        UINT64                SegEnd   = ALIGN_UP (Seg->VirtualAddress + Seg->MemorySize, EFI_PAGE_SIZE);
-        UINT64                Offset   = Seg->VirtualAddress - SegStart;
+        CONST LOADED_SEGMENT* Seg       = &Kernel->Segments[i];
+        UINT64                SegStart  = ALIGN_DOWN (Seg->VirtualAddress, EFI_PAGE_SIZE);
+        UINT64                SegEnd    = ALIGN_UP (Seg->VirtualAddress + Seg->MemorySize, EFI_PAGE_SIZE);
+        UINT64                Offset    = Seg->VirtualAddress - SegStart;
         UINT64                PhysStart = Seg->PhysicalAddress - Offset;
-        UINT64                Flags    = PAGE_PRESENT;
+        UINT64                Flags     = PAGE_PRESENT;
 
         if ((Seg->Flags & ELF_PF_W) != 0) {
             Flags |= PAGE_RW;

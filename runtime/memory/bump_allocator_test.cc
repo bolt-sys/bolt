@@ -122,7 +122,8 @@ TEST_CASE ("AllocatePages", "[BumpAllocator]") {
     }
 
     SECTION ("Aligns unaligned bumper next pointer for 4K and 2M allocations") {
-        VOID*  unalignedBuf = std::aligned_alloc (PAGE_SIZE_2M, PAGE_SIZE_2M * 2);
+        VOID* unalignedBuf = std::aligned_alloc (PAGE_SIZE_2M, PAGE_SIZE_2M * 2);
+
         REQUIRE (unalignedBuf != NULL);
 
         allocator.bumpers[0].heap_start = (UINTN)unalignedBuf + 0x123;
@@ -137,7 +138,8 @@ TEST_CASE ("AllocatePages", "[BumpAllocator]") {
         REQUIRE (IS_ALIGNED ((UINTN)addr4k, PAGE_SIZE_4K));
         REQUIRE ((UINTN)addr4k == ALIGN_UP (allocator.bumpers[0].heap_start, PAGE_SIZE_4K));
 
-        VOID*  addr2m = NULL;
+        VOID* addr2m = NULL;
+
         status = PA_ALLOCATE (&allocator, &addr2m, 1, PAGE_SIZE_2M);
 
         REQUIRE (status == STATUS_SUCCESS);
@@ -152,6 +154,7 @@ TEST_CASE ("AllocatePages", "[BumpAllocator]") {
 
     SECTION ("Does not read out of bounds when all MAXIMUM_BUMPERS slots are full") {
         BUMP_ALLOCATOR fullAllocator { };
+
         RtlBumpAllocatorInitialize (&fullAllocator);
 
         for (UINTN i = 0; i < MAXIMUM_BUMPERS; i++) {
@@ -169,6 +172,7 @@ TEST_CASE ("AllocatePages", "[BumpAllocator]") {
 
     SECTION ("Guards against integer overflow in Size and Next") {
         BUMP_ALLOCATOR overflowAllocator { };
+
         RtlBumpAllocatorInitialize (&overflowAllocator);
 
         overflowAllocator.bumpers[0].heap_start = UINTN_MAX - 0x2000;

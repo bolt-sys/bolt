@@ -69,6 +69,33 @@ cc_test(
 )
 
 cc_library(
+    name = "buddy_allocator",
+    srcs = ["buddy_allocator.c"],
+    hdrs = ["buddy_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        ":memory",
+        ":page_allocator",
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "buddy_allocator_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["buddy_allocator_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":buddy_allocator",
+        ":memory",
+        ":slab_allocator",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
     name = "slab_allocator",
     srcs = [
         "slab_allocator.c",
@@ -93,6 +120,34 @@ cc_test(
     linkstatic = True,
     deps = [
         ":slab_allocator",
+        "@catch2//:catch2_main",
+    ],
+)
+
+cc_library(
+    name = "pool_allocator",
+    srcs = ["pool_allocator.c"],
+    hdrs = ["pool_allocator.h"],
+    target_compatible_with = RUNTIME_TARGET_COMPATIBLE_WITH,
+    deps = [
+        ":memory",
+        ":page_allocator",
+        ":slab_allocator",
+        "//runtime:status",
+        "//runtime:types",
+    ],
+)
+
+cc_test(
+    name = "pool_allocator_test",
+    size = "small",
+    timeout = "short",
+    srcs = ["pool_allocator_test.cc"],
+    linkstatic = True,
+    deps = [
+        ":buddy_allocator",
+        ":memory",
+        ":pool_allocator",
         "@catch2//:catch2_main",
     ],
 )

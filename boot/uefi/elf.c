@@ -3,21 +3,21 @@
 #include "boot/uefi/console.h"
 #include "runtime/memory/memory.h"
 
-#define EI_NIDENT 16
+#define EI_NIDENT         16
 
-#define ELF_CLASS_64 2
-#define ELF_DATA_LSB 1
-#define ET_EXEC      2
-#define ET_DYN       3
-#define EM_X86_64    62
+#define ELF_CLASS_64      2
+#define ELF_DATA_LSB      1
+#define ET_EXEC           2
+#define ET_DYN            3
+#define EM_X86_64         62
 
-#define PT_LOAD    1
-#define PT_DYNAMIC 2
+#define PT_LOAD           1
+#define PT_DYNAMIC        2
 
-#define DT_NULL    0
-#define DT_RELA    7
-#define DT_RELASZ  8
-#define DT_RELAENT 9
+#define DT_NULL           0
+#define DT_RELA           7
+#define DT_RELASZ         8
+#define DT_RELAENT        9
 
 #define R_X86_64_RELATIVE 8
 
@@ -70,10 +70,10 @@ ApplyDynamicRelocations (
     IN UINT64            VirtSlide
     )
 {
-    UINT64 DynCount;
-    UINT64 RelaVaddr;
-    UINT64 RelaSize;
-    UINT64 RelaEntSize;
+    UINT64           DynCount;
+    UINT64           RelaVaddr;
+    UINT64           RelaSize;
+    UINT64           RelaEntSize;
 
     CONST ELF64_DYN* Dyn;
 
@@ -258,11 +258,11 @@ ElfLoadKernel (
     PhysBase = 0;
 
     Status = BootServices->AllocatePages (
-        AllocateAnyPages,
-        (EFI_MEMORY_TYPE)BOLT_EFI_MEMORY_KERNEL,
-        Pages,
-        &PhysBase
-        );
+                             AllocateAnyPages,
+                             (EFI_MEMORY_TYPE)BOLT_EFI_MEMORY_KERNEL,
+                             Pages,
+                             &PhysBase
+                             );
     if (EFI_ERROR (Status)) {
         ConsolePrint ("ELF: AllocatePages failed\n");
         return Status;
@@ -271,6 +271,7 @@ ElfLoadKernel (
     RtlZeroMemory ((VOID*)PhysBase, (UINTN)SpanSize);
 
     UINT32 SegIdx = 0;
+
     for (UINT16 i = 0; i < Ehdr->PhNum; i++) {
         CONST ELF64_PHDR* Phdr = (CONST ELF64_PHDR*)(FileData + Ehdr->PhOff + ((UINTN)i * Ehdr->PhEntSize));
 
@@ -282,11 +283,11 @@ ElfLoadKernel (
 
         if (Phdr->FileSz > 0) {
             RtlCopyMemory (
-                (VOID*)DestPhys,
-                (UINTN)Phdr->FileSz,
-                FileData + Phdr->Offset,
-                (UINTN)Phdr->FileSz
-                );
+              (VOID*)DestPhys,
+              (UINTN)Phdr->FileSz,
+              FileData + Phdr->Offset,
+              (UINTN)Phdr->FileSz
+              );
         }
 
         LOADED_SEGMENT* Seg = &Kernel->Segments[SegIdx++];

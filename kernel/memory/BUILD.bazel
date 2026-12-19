@@ -1,0 +1,14 @@
+load("//bazel/kernel:defs.bzl", "kernel_cc_library")
+
+kernel_cc_library(
+    name = "pool",
+    srcs = ["pool.c"],
+    hdrs = ["pool.h"],
+    visibility = ["//kernel:__subpackages__"],
+    deps = [
+        "//runtime:status",
+        "//runtime:types",
+        "//runtime/memory:page_allocator",
+        "//runtime/memory:pool_allocator",
+    ],
+)

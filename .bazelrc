@@ -23,6 +23,14 @@ build:asan --linkopt -fsanitize=address
 # as it requires special treatment.
 build:asan --build_tag_filters=^no_asan
 
+# CI
+common:ci --color=yes
+common:ci --curses=no
+common:ci --show_timestamps
+common:ci --show_progress_rate_limit=5
+build:ci --verbose_failures
+build:ci --keep_going
+
 # User-specific .bazelrc
 try-import %workspace%/user.bazelrc
 

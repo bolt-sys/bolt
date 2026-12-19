@@ -254,45 +254,12 @@
   "moduleExtensions": {
     "//bazel/deps:extensions.bzl%non_module_dependencies": {
       "general": {
-        "bzlTransitiveDigest": "8FOV8EhCAuUoaqOjboGIAph/ZigzMfXC87Uu7670A8k=",
+        "bzlTransitiveDigest": "L4/0VrYPfhNVjHC5aswCIOOKx8Dh3WSjBg602Qstmd8=",
         "usagesDigest": "R3slGl0rdglSgK1bRPcEO61aYEtqNfvEKWEexXqxeb4=",
         "recordedInputs": [
           "REPO_MAPPING:,bazel_tools bazel_tools"
         ],
         "generatedRepoSpecs": {
-          "limine": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "build_file": "@@//third_party/limine:limine.BUILD",
-              "sha256": "c79f417dbda8f431c6907f1306da83205fe4200130d7d5011786d290e860ff40",
-              "strip_prefix": "limine-binary",
-              "urls": [
-                "https://github.com/Limine-Bootloader/Limine/releases/download/v12.12.0/limine-binary.tar.gz"
-              ]
-            }
-          },
-          "limine_protocol": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "build_file": "@@//third_party/limine_protocol:limine_protocol.BUILD",
-              "sha256": "a28197cf2b726543e4be816c7ce70a0094d2b25f393aa22ec93549294cff6fc2",
-              "strip_prefix": "limine-protocol-877c2d4c50e170575f8b8e7fbf7b8fa89b1dc157",
-              "urls": [
-                "https://github.com/Limine-Bootloader/limine-protocol/archive/877c2d4c50e170575f8b8e7fbf7b8fa89b1dc157.tar.gz"
-              ]
-            }
-          },
-          "xorriso": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "build_file": "@@//third_party/xorriso:xorriso.BUILD",
-              "sha256": "b1455ecafbf0692ddafe1d71002a96f2ce2d77f4deae602678261ce033f97bc8",
-              "strip_prefix": "xorriso-1.5.8",
-              "urls": [
-                "https://ftp.gnu.org/gnu/xorriso/xorriso-1.5.8.pl02.tar.gz"
-              ]
-            }
-          },
           "uncrustify": {
             "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
             "attributes": {

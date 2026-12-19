@@ -1,6 +1,8 @@
 #include "kernel/boot/boot.h"
 
 #include "kernel/main.h"
+#include "kernel/memory/pool.h"
+#include "runtime/status.h"
 
 CONST BOLT_BOOT_INFO* g_BootInfo;
 PAGE_ALLOCATOR*       g_PageAllocator;
@@ -13,10 +15,17 @@ CommonStartupRoutine (
     IN PAGE_ALLOCATOR*       PageAllocator
     )
 {
+    STATUS Status;
+
     g_BootInfo      = BootInfo;
     g_PageAllocator = PageAllocator;
 
+    Status = PoolInit (PageAllocator);
+    if (FAILED (Status)) {
+        for ( ; ;) {
+            __asm__ VOLATILE ("cli; hlt");
+        }
+    }
+
     KernelMain ();
 }
-
-// TODO: General purpose memory allocation functions using slab allocator

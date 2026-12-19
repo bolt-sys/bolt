@@ -9,10 +9,11 @@ SerialOutByte (
     )
 {
     __asm__ VOLATILE (
-        "outb %0, %1"
-        :
-        : "a" (Value), "Nd" (Port)
-        );
+              "outb %0, %1"
+              :
+              : "a" (Value),
+              "Nd" (Port)
+              );
 }
 
 /**
@@ -32,7 +33,7 @@ ISRHandler (
     // Halt on unhandled CPU exceptions (except software traps #BP and #OF)
     // so faulting instructions do not loop infinitely.
     if ((Frame != NULL) && (Frame->VectorNum < 32) && (Frame->VectorNum != 3) && (Frame->VectorNum != 4)) {
-        for (;;) {
+        for ( ; ;) {
             __asm__ VOLATILE ("cli; hlt");
         }
     }

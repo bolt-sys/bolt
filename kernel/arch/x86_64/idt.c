@@ -4,9 +4,9 @@
 #include "kernel/arch/x86_64/interrupts.h"
 #include "kernel/arch/x86_64/isr.h"
 
-IDT_ENTRY64  g_IDT[IDT_ENTRY_COUNT] = { 0 };
+IDT_ENTRY64 g_IDT[IDT_ENTRY_COUNT] = { 0 };
 
-UINT8        g_InterruptGates[32] = {
+UINT8       g_InterruptGates[32] = {
     IDT_TYPE_INTERRUPT_GATE,     // Divide by zero
     IDT_TYPE_INTERRUPT_GATE,     // Debug
     IDT_TYPE_INTERRUPT_GATE,     // Non maskable interrupt

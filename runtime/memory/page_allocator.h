@@ -28,7 +28,7 @@ typedef struct _PAGE_ALLOCATOR PAGE_ALLOCATOR;
  **/
 typedef
 STATUS
-(SYSAPI_ABI * PA_ALLOCATE_PAGES)(
+(SYSAPI_ABI* PA_ALLOCATE_PAGES)(
     IN PAGE_ALLOCATOR* Self,
     OUT VOID**         Address,
     IN  UINTN          Pages,
@@ -58,7 +58,7 @@ STATUS
  **/
 typedef
 STATUS
-(SYSAPI_ABI * PA_FREE_PAGES)(
+(SYSAPI_ABI* PA_FREE_PAGES)(
     IN     PAGE_ALLOCATOR* Self,
     IN OUT VOID**          Address,
     IN     UINTN           Pages,

@@ -8,6 +8,7 @@ genrule(
     outs = ["bin/uncrustify"],
     cmd = "cp $(location @uncrustify//:uncrustify) $@",
     executable = True,
+    tags = ["no_asan"],
 )
 
 py_binary(
@@ -23,6 +24,7 @@ py_binary(
         ":uncrustify",
         "//:uncrustify.cfg",
     ],
+    tags = ["no_asan"],
 )
 
 py_binary(

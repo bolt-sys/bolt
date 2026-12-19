@@ -67,23 +67,23 @@ EXTERN_C_START
 
 // All *PUBLIC* System Level APIs should be declared with this attribute.
 // SYSAPI_ABI carries only the calling convention (for function pointer types).
-#if defined(__x86_64__) || defined(__i386__)
-#define SYSAPI_ABI    __attribute__((sysv_abi))
+#if defined (__x86_64__) || defined (__i386__)
+#define SYSAPI_ABI __attribute__((sysv_abi))
 #else
 #define SYSAPI_ABI
 #endif
 
-#if defined(__UEFI__)
-#define SYSAPI        SYSAPI_ABI
+#if defined (__UEFI__)
+#define SYSAPI SYSAPI_ABI
 #else
-#define SYSAPI        SYSAPI_ABI __attribute__((visibility("default")))
+#define SYSAPI SYSAPI_ABI __attribute__((visibility("default")))
 #endif
 
 // All *PRIVATE/INTERNAL/LOCAL* APIs should be declared with this attribute.
-#if defined(__UEFI__)
-#define LOCALAPI      SYSAPI_ABI
+#if defined (__UEFI__)
+#define LOCALAPI SYSAPI_ABI
 #else
-#define LOCALAPI      SYSAPI_ABI __attribute__((visibility("hidden")))
+#define LOCALAPI SYSAPI_ABI __attribute__((visibility("hidden")))
 #endif
 
 // ------------------------------------------------------------------- Typedefs

@@ -13,10 +13,11 @@ OutByte (
     )
 {
     __asm__ VOLATILE (
-        "outb %0, %1"
-        :
-        : "a" (Value), "Nd" (Port)
-        );
+              "outb %0, %1"
+              :
+              : "a" (Value),
+              "Nd" (Port)
+              );
 }
 
 STATIC
@@ -29,10 +30,10 @@ InByte (
     UINT8 Value;
 
     __asm__ VOLATILE (
-        "inb %1, %0"
-        : "=a" (Value)
-        : "Nd" (Port)
-        );
+              "inb %1, %0"
+              : "=a" (Value)
+              : "Nd" (Port)
+              );
     return Value;
 }
 

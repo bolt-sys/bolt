@@ -101,12 +101,13 @@ TEST_CASE ("COMBINE_STATUS", "[Status]") {
 }
 
 TEST_CASE ("QUICK_CHECK", "[Status]") {
-    STATUS  Status = STATUS_SUCCESS;
+    STATUS  Status      = STATUS_SUCCESS;
     BOOLEAN ReachedExit = FALSE;
     BOOLEAN PassedIf    = FALSE;
 
-    if (false)
+    if (false) {
         QUICK_CHECK (STATUS_FAILURE);
+    }
 
     PassedIf = TRUE;
 

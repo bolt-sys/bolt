@@ -3,9 +3,6 @@
 #include "runtime/memory/memory.h"
 #include "runtime/memory/slab_internal.h"
 
-// TODO: Require a buddy allocator to be used.
-//       but its not yet implemented.
-
 // ----------------------------------------------------------------- Slab Cache
 
 #define MINIMUM_OBJECT_COUNT 16 // At least 16 objects per slab
@@ -148,6 +145,7 @@ RtlDestroySlabCache (
             if (FAILED (Status)) {
                 goto Exit;
             }
+
             Slab = Next;
         }
 
@@ -161,6 +159,7 @@ RtlDestroySlabCache (
             if (FAILED (Status)) {
                 goto Exit;
             }
+
             Slab = Next;
         }
 
@@ -174,6 +173,7 @@ RtlDestroySlabCache (
             if (FAILED (Status)) {
                 goto Exit;
             }
+
             Slab = Next;
         }
     }

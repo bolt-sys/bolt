@@ -11,9 +11,9 @@ EXTERN_C_START
 
 #define MAX_LOADED_SEGMENTS 16
 
-#define ELF_PF_X 0x1U
-#define ELF_PF_W 0x2U
-#define ELF_PF_R 0x4U
+#define ELF_PF_X            0x1U
+#define ELF_PF_W            0x2U
+#define ELF_PF_R            0x4U
 
 typedef struct _LOADED_SEGMENT {
     UINT64 VirtualAddress;

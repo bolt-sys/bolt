@@ -19,7 +19,7 @@ typedef UINT64 EFI_VIRTUAL_ADDRESS;
 typedef GUID   EFI_GUID;
 
 #define EFI_ERROR_BIT          (1ULL << 63)
-#define EFI_ERROR(_Status)     (((_Status) & EFI_ERROR_BIT) != 0)
+#define EFI_ERROR(_Status) (((_Status) & EFI_ERROR_BIT) != 0)
 #define EFI_SUCCESS            0ULL
 #define EFI_LOAD_ERROR         (EFI_ERROR_BIT | 1ULL)
 #define EFI_INVALID_PARAMETER  (EFI_ERROR_BIT | 2ULL)
@@ -99,12 +99,12 @@ STATIC_ASSERT (sizeof (EFI_TABLE_HEADER) == 24, "EFI_TABLE_HEADER size mismatch"
 
 typedef struct _EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;
 
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_RESET)(
+typedef EFI_STATUS                              (EFIAPI* EFI_TEXT_RESET)(
     IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This,
     IN BOOLEAN                          ExtendedVerification
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_TEXT_STRING)(
+typedef EFI_STATUS (EFIAPI* EFI_TEXT_STRING)(
     IN EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* This,
     IN CHAR16*                          String
     );
@@ -124,19 +124,19 @@ struct _EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL {
 
 // ----------------------------------------------------------- Boot Services
 
-typedef EFI_STATUS (EFIAPI *EFI_ALLOCATE_PAGES)(
+typedef EFI_STATUS (EFIAPI* EFI_ALLOCATE_PAGES)(
     IN     EFI_ALLOCATE_TYPE     Type,
     IN     EFI_MEMORY_TYPE       MemoryType,
     IN     UINTN                 Pages,
     IN OUT EFI_PHYSICAL_ADDRESS* Memory
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_FREE_PAGES)(
+typedef EFI_STATUS (EFIAPI* EFI_FREE_PAGES)(
     IN EFI_PHYSICAL_ADDRESS Memory,
     IN UINTN                Pages
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_GET_MEMORY_MAP)(
+typedef EFI_STATUS (EFIAPI* EFI_GET_MEMORY_MAP)(
     IN OUT UINTN*                 MemoryMapSize,
     IN OUT EFI_MEMORY_DESCRIPTOR* MemoryMap,
     OUT    UINTN*                 MapKey,
@@ -144,28 +144,28 @@ typedef EFI_STATUS (EFIAPI *EFI_GET_MEMORY_MAP)(
     OUT    UINT32*                DescriptorVersion
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_ALLOCATE_POOL)(
+typedef EFI_STATUS (EFIAPI* EFI_ALLOCATE_POOL)(
     IN  EFI_MEMORY_TYPE PoolType,
     IN  UINTN           Size,
     OUT VOID**          Buffer
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_FREE_POOL)(
+typedef EFI_STATUS (EFIAPI* EFI_FREE_POOL)(
     IN VOID* Buffer
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_HANDLE_PROTOCOL)(
+typedef EFI_STATUS (EFIAPI* EFI_HANDLE_PROTOCOL)(
     IN  EFI_HANDLE Handle,
     IN  EFI_GUID*  Protocol,
     OUT VOID**     Interface
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_EXIT_BOOT_SERVICES)(
+typedef EFI_STATUS (EFIAPI* EFI_EXIT_BOOT_SERVICES)(
     IN EFI_HANDLE ImageHandle,
     IN UINTN      MapKey
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_LOCATE_PROTOCOL)(
+typedef EFI_STATUS (EFIAPI* EFI_LOCATE_PROTOCOL)(
     IN  EFI_GUID* Protocol,
     IN  VOID*     Registration OPTIONAL,
     OUT VOID**    Interface
@@ -269,10 +269,19 @@ STATIC_ASSERT (sizeof (EFI_SYSTEM_TABLE) == 120, "EFI_SYSTEM_TABLE size mismatch
 // ----------------------------------------------------- Loaded Image Protocol
 
 DEFINE_GUID (
-    EFI_LOADED_IMAGE_PROTOCOL_GUID,
-    0x5B1B31A1, 0x9562, 0x11D2,
-    0x8E, 0x3F, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B
-    );
+  EFI_LOADED_IMAGE_PROTOCOL_GUID,
+  0x5B1B31A1,
+  0x9562,
+  0x11D2,
+  0x8E,
+  0x3F,
+  0x00,
+  0xA0,
+  0xC9,
+  0x69,
+  0x72,
+  0x3B
+  );
 
 typedef struct _EFI_LOADED_IMAGE_PROTOCOL {
     UINT32            Revision;
@@ -295,20 +304,38 @@ typedef struct _EFI_LOADED_IMAGE_PROTOCOL {
 #define EFI_FILE_MODE_READ 0x0000000000000001ULL
 
 DEFINE_GUID (
-    EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID,
-    0x0964E5B22, 0x6459, 0x11D2,
-    0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B
-    );
+  EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_GUID,
+  0x0964E5B22,
+  0x6459,
+  0x11D2,
+  0x8E,
+  0x39,
+  0x00,
+  0xA0,
+  0xC9,
+  0x69,
+  0x72,
+  0x3B
+  );
 
 DEFINE_GUID (
-    EFI_FILE_INFO_GUID,
-    0x09576E92, 0x6D3F, 0x11D2,
-    0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B
-    );
+  EFI_FILE_INFO_GUID,
+  0x09576E92,
+  0x6D3F,
+  0x11D2,
+  0x8E,
+  0x39,
+  0x00,
+  0xA0,
+  0xC9,
+  0x69,
+  0x72,
+  0x3B
+  );
 
 typedef struct _EFI_FILE_PROTOCOL EFI_FILE_PROTOCOL;
 
-typedef EFI_STATUS (EFIAPI *EFI_FILE_OPEN)(
+typedef EFI_STATUS                (EFIAPI* EFI_FILE_OPEN)(
     IN  EFI_FILE_PROTOCOL*  This,
     OUT EFI_FILE_PROTOCOL** NewHandle,
     IN  CHAR16*             FileName,
@@ -316,17 +343,17 @@ typedef EFI_STATUS (EFIAPI *EFI_FILE_OPEN)(
     IN  UINT64              Attributes
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_FILE_CLOSE)(
+typedef EFI_STATUS (EFIAPI* EFI_FILE_CLOSE)(
     IN EFI_FILE_PROTOCOL* This
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_FILE_READ)(
+typedef EFI_STATUS (EFIAPI* EFI_FILE_READ)(
     IN     EFI_FILE_PROTOCOL* This,
     IN OUT UINTN*             BufferSize,
     OUT    VOID*              Buffer
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_FILE_GET_INFO)(
+typedef EFI_STATUS (EFIAPI* EFI_FILE_GET_INFO)(
     IN     EFI_FILE_PROTOCOL* This,
     IN     EFI_GUID*          InformationType,
     IN OUT UINTN*             BufferSize,
@@ -360,7 +387,7 @@ typedef struct _EFI_FILE_INFO {
 
 typedef struct _EFI_SIMPLE_FILE_SYSTEM_PROTOCOL EFI_SIMPLE_FILE_SYSTEM_PROTOCOL;
 
-typedef EFI_STATUS (EFIAPI *EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_OPEN_VOLUME)(
+typedef EFI_STATUS                              (EFIAPI* EFI_SIMPLE_FILE_SYSTEM_PROTOCOL_OPEN_VOLUME)(
     IN  EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* This,
     OUT EFI_FILE_PROTOCOL**              Root
     );
@@ -373,10 +400,19 @@ struct _EFI_SIMPLE_FILE_SYSTEM_PROTOCOL {
 // ------------------------------------------------- Graphics Output Protocol
 
 DEFINE_GUID (
-    EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID,
-    0x9042A9DE, 0x23DC, 0x4A38,
-    0x96, 0xFB, 0x7A, 0xDE, 0xD0, 0x80, 0x51, 0x6A
-    );
+  EFI_GRAPHICS_OUTPUT_PROTOCOL_GUID,
+  0x9042A9DE,
+  0x23DC,
+  0x4A38,
+  0x96,
+  0xFB,
+  0x7A,
+  0xDE,
+  0xD0,
+  0x80,
+  0x51,
+  0x6A
+  );
 
 typedef enum _EFI_GRAPHICS_PIXEL_FORMAT {
     PixelRedGreenBlueReserved8BitPerColor = 0,
@@ -413,14 +449,14 @@ typedef struct _EFI_GRAPHICS_OUTPUT_PROTOCOL_MODE {
 
 typedef struct _EFI_GRAPHICS_OUTPUT_PROTOCOL EFI_GRAPHICS_OUTPUT_PROTOCOL;
 
-typedef EFI_STATUS (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE)(
+typedef EFI_STATUS                           (EFIAPI* EFI_GRAPHICS_OUTPUT_PROTOCOL_QUERY_MODE)(
     IN  EFI_GRAPHICS_OUTPUT_PROTOCOL*          This,
     IN  UINT32                                 ModeNumber,
     OUT UINTN*                                 SizeOfInfo,
     OUT EFI_GRAPHICS_OUTPUT_MODE_INFORMATION** Info
     );
 
-typedef EFI_STATUS (EFIAPI *EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE)(
+typedef EFI_STATUS (EFIAPI* EFI_GRAPHICS_OUTPUT_PROTOCOL_SET_MODE)(
     IN EFI_GRAPHICS_OUTPUT_PROTOCOL* This,
     IN UINT32                        ModeNumber
     );
@@ -435,15 +471,33 @@ struct _EFI_GRAPHICS_OUTPUT_PROTOCOL {
 // ----------------------------------------------------------------- ACPI GUIDs
 
 DEFINE_GUID (
-    EFI_ACPI_20_TABLE_GUID,
-    0x8868E871, 0xE4F1, 0x11D3,
-    0xBC, 0x22, 0x00, 0x80, 0xC7, 0x3C, 0x88, 0x81
-    );
+  EFI_ACPI_20_TABLE_GUID,
+  0x8868E871,
+  0xE4F1,
+  0x11D3,
+  0xBC,
+  0x22,
+  0x00,
+  0x80,
+  0xC7,
+  0x3C,
+  0x88,
+  0x81
+  );
 
 DEFINE_GUID (
-    ACPI_TABLE_GUID,
-    0xEB9D2D30, 0x2D88, 0x11D3,
-    0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D
-    );
+  ACPI_TABLE_GUID,
+  0xEB9D2D30,
+  0x2D88,
+  0x11D3,
+  0x9A,
+  0x16,
+  0x00,
+  0x90,
+  0x27,
+  0x3F,
+  0xC1,
+  0x4D
+  );
 
 EXTERN_C_END

@@ -243,17 +243,19 @@ TEST_CASE ("RtlSlabAllocate", "[SlabAllocator]") {
 
 TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
     SECTION ("3-slab Full and Partial list manipulation does not corrupt links") {
-        SLAB_CACHE* Cache  = NULL;
-        STATUS      Status = RtlCreateSlabCache (&Cache, &g_MallocAllocator, 64, SLAB_CACHE_FLAGS_NONE, NULL, NULL);
+        SLAB_CACHE*        Cache  = NULL;
+        STATUS             Status = RtlCreateSlabCache (&Cache, &g_MallocAllocator, 64, SLAB_CACHE_FLAGS_NONE, NULL, NULL);
+
         REQUIRE (Status == STATUS_SUCCESS);
 
         std::vector<VOID*> Objects;
+
         Objects.reserve (Cache->ObjectCount * 3);
 
         // Fill 3 slabs completely.
         for (UINTN i = 0; i < Cache->ObjectCount * 3; i++) {
             VOID* Obj = NULL;
-            Status    = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
+            Status = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
             REQUIRE (Status == STATUS_SUCCESS);
             Objects.push_back (Obj);
         }
@@ -277,6 +279,7 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
         // Verify list traversal terminates and lookup of an unknown pointer returns STATUS_NOT_FOUND.
         VOID*  Unknown = (VOID*)0x12345678;
         STATUS Lookup  = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &Unknown);
+
         REQUIRE (Lookup == STATUS_NOT_FOUND);
 
         // Move the remaining head slab to Partial so all 3 slabs are in Partial.
@@ -292,7 +295,8 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
         // Free another object from the middle and tail Partial slabs and re-check link integrity.
         VOID* MiddleObj2 = Objects[Cache->ObjectCount + 1];
         VOID* TailObj2   = Objects[1];
-        Status           = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &MiddleObj2);
+
+        Status = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &MiddleObj2);
         REQUIRE (Status == STATUS_SUCCESS);
         Status = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &TailObj2);
         REQUIRE (Status == STATUS_SUCCESS);
@@ -308,16 +312,17 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
 
     SECTION ("SLAB_CACHE_FLAGS_ZERO zeroes objects on allocate and free") {
         PAGE_ALLOCATOR DirtyAllocator = {
-            [](PAGE_ALLOCATOR* Self, VOID** Address, UINTN Pages, UINTN Align) -> STATUS {
+            [](PAGE_ALLOCATOR* Self,     VOID** Address, UINTN Pages, UINTN Align) -> STATUS {
                 UNUSED (Self);
                 *Address = std::malloc (Pages * Align);
                 if (*Address == NULL) {
                     return STATUS_OUT_OF_MEMORY;
                 }
-                RtlFillMemory (*Address, Pages * Align, 0xA5);
+
+                RtlFillMemory (*Address, Pages * Align,  0xA5);
                 return STATUS_SUCCESS;
             },
-            [](PAGE_ALLOCATOR* Self, VOID** Address, UINTN Pages, UINTN Align) -> STATUS {
+            [](PAGE_ALLOCATOR* Self,     VOID** Address, UINTN Pages, UINTN Align) -> STATUS {
                 UNUSED (Self);
                 UNUSED (Pages);
                 UNUSED (Align);
@@ -327,12 +332,14 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
             }
         };
 
-        SLAB_CACHE* Cache  = NULL;
-        STATUS      Status = RtlCreateSlabCache (&Cache, &DirtyAllocator, 32, SLAB_CACHE_FLAGS_ZERO, NULL, NULL);
+        SLAB_CACHE*    Cache  = NULL;
+        STATUS         Status = RtlCreateSlabCache (&Cache, &DirtyAllocator, 32, SLAB_CACHE_FLAGS_ZERO, NULL, NULL);
+
         REQUIRE (Status == STATUS_SUCCESS);
 
-        UINT8* Obj = NULL;
-        Status     = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, (VOID**)&Obj);
+        UINT8*         Obj = NULL;
+
+        Status = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, (VOID**)&Obj);
         REQUIRE (Status == STATUS_SUCCESS);
 
         for (UINTN i = 0; i < Cache->ObjectSize; i++) {
@@ -371,10 +378,12 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
 
         SLAB_CACHE* Cache  = NULL;
         STATUS      Status = RtlCreateSlabCache (&Cache, &g_MallocAllocator, 32, SLAB_CACHE_FLAGS_NONE, FailCtor, NULL);
+
         REQUIRE (Status == STATUS_SUCCESS);
 
-        VOID* Obj = (VOID*)0xDEADBEEF;
-        Status    = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
+        VOID*       Obj = (VOID*)0xDEADBEEF;
+
+        Status = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
         REQUIRE (Status == STATUS_FAILURE);
         REQUIRE (Obj == NULL);
         REQUIRE (Cache->Empty != NULL);
@@ -392,6 +401,7 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
 
         VOID*  SavedObj = Obj;
         STATUS FreeSt   = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
+
         REQUIRE (FreeSt == STATUS_FAILURE);
         REQUIRE (Obj == SavedObj);
         REQUIRE (Cache->Partial != NULL);
@@ -416,7 +426,7 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
             std::vector<VOID*> Objects;
             for (UINTN i = 0; i < Cache->ObjectCount + 3; i++) {
                 VOID* Obj = NULL;
-                Status    = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
+                Status = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
                 REQUIRE (Status == STATUS_SUCCESS);
                 REQUIRE (IS_ALIGNED ((UINTN)Obj, sizeof (VOID*)));
                 Objects.push_back (Obj);
@@ -436,21 +446,26 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
         // ObjectSize 3000 -> ObjectCount 16 -> 48000 bytes active, rounded to 12 pages (49152 bytes).
         SLAB_CACHE* Cache  = NULL;
         STATUS      Status = RtlCreateSlabCache (&Cache, &g_MallocAllocator, 3000, SLAB_CACHE_FLAGS_NONE, NULL, NULL);
+
         REQUIRE (Status == STATUS_SUCCESS);
 
-        VOID* Obj = NULL;
-        Status    = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
+        VOID*       Obj = NULL;
+
+        Status = RtlSlabAllocate (Cache, SLAB_CACHE_FLAGS_NONE, &Obj);
         REQUIRE (Status == STATUS_SUCCESS);
 
         VOID* Interior = (VOID*)((UINT8*)Obj + 1);
-        Status         = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &Interior);
+
+        Status = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &Interior);
         REQUIRE (Status == STATUS_INVALID_ALIGNMENT);
 
         UINTN ActiveEnd = (UINTN)Cache->Partial->Data + (Cache->ObjectCount * Cache->ObjectSize);
+
         REQUIRE (ActiveEnd < (UINTN)Cache->Partial->DataEnd);
 
         VOID* PaddingPtr = (VOID*)ActiveEnd;
-        Status           = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &PaddingPtr);
+
+        Status = RtlSlabFree (Cache, SLAB_CACHE_FLAGS_NONE, &PaddingPtr);
         REQUIRE (Status == STATUS_NOT_FOUND);
         REQUIRE (Cache->Partial->FreeCount == Cache->ObjectCount - 1);
 
@@ -461,6 +476,7 @@ TEST_CASE ("SlabAllocator regression tests", "[SlabAllocator]") {
     SECTION ("Rejects huge ObjectSize that would overflow slab size calculation") {
         SLAB_CACHE* Cache  = NULL;
         STATUS      Status = RtlCreateSlabCache (&Cache, &g_MallocAllocator, UINTN_MAX / 2, SLAB_CACHE_FLAGS_NONE, NULL, NULL);
+
         REQUIRE (Status == STATUS_INVALID_PARAMETER);
         REQUIRE (Cache == NULL);
     }

@@ -19,10 +19,10 @@
 
 EXTERN_C_START
 
-#define BOLT_BOOT_MAGIC   0x544C4F42544F4F42ULL // "BOOTBOLT" (little-endian)
-#define BOLT_BOOT_VERSION 1U
+#define BOLT_BOOT_MAGIC                 0x544C4F42544F4F42ULL// "BOOTBOLT" (little-endian)
+#define BOLT_BOOT_VERSION               1U
 
-#define BOLT_HHDM_OFFSET  0xFFFF800000000000ULL
+#define BOLT_HHDM_OFFSET                0xFFFF800000000000ULL
 
 #define BOLT_BOOT_FLAG_FRAMEBUFFER      BIT(0)
 #define BOLT_BOOT_FLAG_ACPI_RSDP        BIT(1)
@@ -87,12 +87,12 @@ STATIC_ASSERT (__builtin_offsetof (BOLT_BOOT_INFO, Flags) == 12, "BOLT_BOOT_INFO
 STATIC_ASSERT (__builtin_offsetof (BOLT_BOOT_INFO, HhdmOffset) == 16, "BOLT_BOOT_INFO.HhdmOffset offset mismatch");
 STATIC_ASSERT (__builtin_offsetof (BOLT_BOOT_INFO, MemoryMap) == 48, "BOLT_BOOT_INFO.MemoryMap offset mismatch");
 
-#if defined(__x86_64__)
-typedef VOID (__attribute__((sysv_abi)) *BOLT_KERNEL_ENTRY)(
+#if defined (__x86_64__)
+typedef VOID (__attribute__ ((sysv_abi))* BOLT_KERNEL_ENTRY)(
     IN CONST BOLT_BOOT_INFO* BootInfo
     );
 #else
-typedef VOID (*BOLT_KERNEL_ENTRY)(
+typedef VOID (* BOLT_KERNEL_ENTRY)(
     IN CONST BOLT_BOOT_INFO* BootInfo
     );
 #endif
